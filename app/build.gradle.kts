@@ -1,10 +1,11 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
 }
 
 android {
     namespace = "com.jdcr.jdcrfeature"
-    compileSdk = 35
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
 
     defaultConfig {
         applicationId = "com.jdcr.jdcrfeature"
@@ -51,5 +52,6 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
 
-    implementation("com.github.ljwx:JdcrAudioRecord:0.5.5-SNAPSHOT")
+    implementation(project(":streamchat"))
+    implementation(libs.jdcr.recorder)
 }

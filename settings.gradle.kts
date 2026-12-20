@@ -1,33 +1,51 @@
 pluginManagement {
     repositories {
+        maven("https://maven.aliyun.com/repository/google") {
+            name = "AliyunGoogle"
+            mavenContent {
+                includeGroupAndSubgroups("androidx")
+                includeGroupAndSubgroups("com.android")
+                includeGroupAndSubgroups("com.google")
+            }
+        }
         google {
-            content {
-                includeGroupByRegex("com\\.android.*")
-                includeGroupByRegex("com\\.google.*")
-                includeGroupByRegex("androidx.*")
+            mavenContent {
+                includeGroupAndSubgroups("androidx")
+                includeGroupAndSubgroups("com.android")
+                includeGroupAndSubgroups("com.google")
             }
         }
         mavenCentral()
         gradlePluginPortal()
     }
 }
-plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-}
+
 dependencyResolutionManagement {
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        google()
-        mavenCentral()
-        maven { setUrl("https://jitpack.io") }
-    }
-    versionCatalogs {
-        create("jdcr") {
-            from("com.github.ljwx:JdcrDependencies:1.1.15")
+        maven(providers.gradleProperty("jdcrRepo").getOrElse("../JdcrDependencies/sdk-repo")) {
+            content {
+                includeGroupAndSubgroups("com.github.ljwx")
+                includeGroup("com.github.jdcr")
+            }
         }
+        maven("https://maven.aliyun.com/repository/google") {
+            name = "AliyunGoogle"
+            mavenContent {
+                includeGroupAndSubgroups("androidx")
+                includeGroupAndSubgroups("com.android")
+                includeGroupAndSubgroups("com.google")
+            }
+        }
+        google {
+            mavenContent {
+                includeGroupAndSubgroups("androidx")
+                includeGroupAndSubgroups("com.android")
+                includeGroupAndSubgroups("com.google")
+            }
+        }
+        mavenCentral()
     }
 }
 
 rootProject.name = "JdcrFeature"
-include(":app")
-include(":streamchat")
+include(":app", ":streamchat")

@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace = "com.jdcr.streamchat"
-    compileSdk = 35
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
 
     defaultConfig {
         minSdk = 24
@@ -29,5 +29,9 @@ android {
 }
 
 dependencies {
-    api(jdcr.jdcr.audio.record)
+    api(libs.jdcr.pcm)
+    testImplementation(libs.junit)
+    testImplementation(libs.coroutines.test)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.espresso.core)
 }
