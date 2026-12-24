@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ToolBridge Demo</title>
+  <script src="/assets/jdcr-hybrid.js"></script>
+  <style>
+    body { font-family: sans-serif; margin: 20px; color: #202124; }
+    button { font-size: 16px; padding: 10px 14px; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f1f3f4; padding: 12px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h2>ToolBridge JSAPI</h2>
+  <p>调用 <code>device.getNetworkState</code> 验证网页到原生的最小闭环。</p>
+  <button id="query" type="button">重新查询网络状态</button>
+  <pre id="result">等待调用...</pre>
+  <script>
+    const result = document.getElementById("result");
+    const query = document.getElementById("query");
+
+    async function queryNetworkState() {
+      result.textContent = "调用中...";
+      try {
+        const value = await window.JdcrHybrid.callNative("device.getNetworkState", {});
+        result.textContent = JSON.stringify(value, null, 2);
+      } catch (error) {
+        result.textContent = JSON.stringify({
+          code: error && error.code,
+          message: error && error.message
+        }, null, 2);
+      }
+    }
+
+    query.addEventListener("click", queryNetworkState);
+    queryNetworkState();
+  </script>
+</body>
+</html>

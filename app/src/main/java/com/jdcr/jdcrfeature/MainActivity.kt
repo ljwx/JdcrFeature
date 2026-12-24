@@ -1,6 +1,7 @@
 package com.jdcr.jdcrfeature
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -37,6 +38,33 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            JdcrFeatureTheme {
+                Scaffold { padding ->
+                    Column(
+                        Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(24.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
+                    ) {
+                        Text("功能演示", style = MaterialTheme.typography.headlineMedium)
+                        Button(
+                            onClick = { startActivity(Intent(this@MainActivity, KnDemoActivity::class.java)) },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) { Text("KN 作品调试") }
+                        OutlinedButton(
+                            onClick = { startActivity(Intent(this@MainActivity, StreamChatDemoActivity::class.java)) },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) { Text("流式会话实验") }
+                    }
+                }
+            }
+        }
+    }
+}
+
+class StreamChatDemoActivity : ComponentActivity() {
     private var session by mutableStateOf<StreamChatManager?>(null)
     private var status by mutableStateOf("等待开始")
     private val counter = LocalCounter()

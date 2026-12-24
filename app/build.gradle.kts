@@ -53,5 +53,6 @@ dependencies {
     debugImplementation(libs.androidx.ui.test.manifest)
 
     implementation(project(":streamchat"))
+    implementation(project(":toolbridge"))
     implementation(libs.jdcr.recorder)
 }
